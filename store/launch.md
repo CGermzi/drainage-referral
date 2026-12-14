@@ -12,12 +12,17 @@ Done, in the repo:
 - [x] Screenshots: `store/screenshots/play/` (1080×1920) and `store/screenshots/ios/` (1320×2868, Apple 6.9")
 - [x] Play feature graphic: `store/feature-graphic.png` (1024×500). Icon: `icon-512.png`
 
-Your turn (needs your accounts, money or decisions):
-- [ ] Google Play developer account (US$25) and a public contact email
-- [ ] PWABuilder Android package, keystore backed up
-- [ ] OK to create the `CGermzi/cgermzi.github.io` repo for assetlinks (Claude can set it up)
-- [ ] 12 testers for 14 days, then production
-- [ ] iOS: decide later (Mac + US$99/yr + likely needs an organisation account)
+Play Console (14 Dec 2026), app "CapeRefer", package io.github.cgermzi.caperefer, organisation account (no 12-tester rule):
+- [x] All 12 setup tasks done: privacy, ads (none), sign-in (none), content rating (Everyone / All ages),
+      target audience 18+, data safety, advertising ID (no), government (no), financial (none),
+      health (no health features), trader status, category Maps & Navigation, contact support@thusareferrals.co.za,
+      website https://2sareferrals.co.za/, store listing (text, icon, banner labelled AI-made, 4 screenshots)
+- [x] App footer links to the 2SA Referrals website
+- [ ] Android package from pwabuilder.com (package id above), keystore backed up
+- [ ] Upload .aab to a test track, then production
+- [ ] OK to create the CGermzi/cgermzi.github.io repo for assetlinks (removes the browser bar)
+- [ ] 2sareferrals.co.za: add "Get it on Google Play" + "iPhone coming soon" (whoever edits that site)
+- [ ] iOS: later
 
 Screenshots are made by headless Chrome with the network blocked (no test hits in the sheet).
 Redo after UI changes: ask Claude to "redo the store screenshots".
