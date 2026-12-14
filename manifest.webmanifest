@@ -5,7 +5,7 @@
   "description": "Which hospital a Cape Town metro address is referred to.",
   "lang": "en-ZA",
   "dir": "ltr",
-  "categories": ["medical", "health", "utilities"],
+  "categories": ["navigation", "productivity", "utilities"],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -39,7 +39,7 @@ Redo after UI changes: ask Claude to "redo the store screenshots".
 5. **App content forms** (Console → Policy → App content), answers:
    - Privacy policy: the URL above.
    - Ads: no. Target audience: 18+. Government app: no (don't claim it is).
-   - Health apps declaration: *medical reference / clinical decision support for health workers*. Not a medical device.
+   - Health apps declaration: no health features. It is a referral-route lookup, not a medical app.
    - Data safety: collected, optional, not shared, sent over HTTPS, deletion on request:
      Personal info → name, email, phone (only if typed, for replies);
      Messages / other user content → feedback and notes (app functionality);
@@ -66,7 +66,7 @@ Better: keep iPhone users on *Add to Home Screen* (already prompted in the app; 
 **Subtitle / short description** (80 max): Which hospital a Cape Town metro address is referred to.
 
 **Full description**
-CapeRefer gives health workers the referral pathway for a patient's home area in the Cape Town metro: type a suburb, informal settlement or postcode and see which hospitals it drains to, step by step.
+CapeRefer gives staff the referral pathway for a patient's home area in the Cape Town metro: type a suburb, informal settlement or postcode and see which hospitals it drains to, step by step.
 
 • Based on the 2024 drainage area list and a reviewed drainage map
 • Shows the source of every answer and flags areas that are not confirmed yet
@@ -78,4 +78,4 @@ Pathways can be wrong or out of date. Always follow your facility's current refe
 
 Don't use Western Cape Government or City of Cape Town names or logos in the listing. Stores reject apps that look official without proof.
 
-**Category**: Medical. **Contact email**: required by both stores and shown publicly. Use one you're happy to publish.
+**Category**: Maps & Navigation (not Medical). **Contact email**: required by both stores and shown publicly. Use one you're happy to publish.
