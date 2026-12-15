@@ -25,7 +25,10 @@ Play Console (14 Dec 2026), app "CapeRefer", package io.github.cgermzi.caperefer
 - [x] CGermzi/cgermzi.github.io serves /.well-known/assetlinks.json with the Play signing key (44:34:E2...)
       and the upload key (AC:CE:26...). Google's Digital Asset Links API confirms both
 - [ ] 2sareferrals.co.za: add "Get it on Google Play" + "iPhone coming soon" (whoever edits that site)
-- [ ] iOS: later
+- [ ] iOS: later. Build route: Codemagic (already set up for another project). Its cloud Macs build and upload
+      the iOS app from Windows, so no Mac is needed. Still needs the Apple Developer account (US$99/yr), and
+      Apple may reject a website-in-a-shell (4.2); the organisation account helps
+- [ ] Android v1: Casper is testing it himself first. Send to Production only after he says so
 
 Screenshots are made by headless Chrome with the network blocked (no test hits in the sheet).
 Redo after UI changes: ask Claude to "redo the store screenshots".
