@@ -18,9 +18,12 @@ Play Console (14 Dec 2026), app "CapeRefer", package io.github.cgermzi.caperefer
       health (no health features), trader status, category Maps & Navigation, contact support@thusareferrals.co.za,
       website https://2sareferrals.co.za/, store listing (text, icon, banner labelled AI-made, 4 screenshots)
 - [x] App footer links to the 2SA Referrals website
-- [ ] Android package from pwabuilder.com (package id above), keystore backed up
-- [ ] Upload .aab to a test track, then production
-- [ ] OK to create the CGermzi/cgermzi.github.io repo for assetlinks (removes the browser bar)
+- [x] Android package built on PWABuilder (15 Dec), v1 (1.0.0.0). Kept OUTSIDE the repo in C:/Users/caspe/CapeRefer-android-v1
+- [ ] Back up that folder (signing.keystore + signing-key-info.txt) somewhere safe. Never commit it
+- [x] v1 published to Internal testing (no testers added yet)
+- [ ] Add testers, or promote to Production and send for review
+- [x] CGermzi/cgermzi.github.io serves /.well-known/assetlinks.json with the Play signing key (44:34:E2...)
+      and the upload key (AC:CE:26...). Google's Digital Asset Links API confirms both
 - [ ] 2sareferrals.co.za: add "Get it on Google Play" + "iPhone coming soon" (whoever edits that site)
 - [ ] iOS: later
 
