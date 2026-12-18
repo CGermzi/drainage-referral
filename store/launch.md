@@ -3,6 +3,29 @@
 The app stays the website. Both store apps are thin shells that open https://cgermzi.github.io/drainage-referral/,
 so every push to GitHub still updates them with no store re-release.
 
+## Handover (18 Dec 2026, end of session)
+
+Where things stand:
+- **iPhone:** internal TestFlight is set up (details in the iOS item below). The first build, 1.0 (1), was uploaded
+  18 Dec 14:31 and was still "Processing" at Apple when the session ended. Not yet seen on a phone.
+  Check: App Store Connect → CapeRefer → TestFlight. It should go to the "CapeRefer team" group by itself.
+  The invite email goes to support@thusareferrals.co.za, which is often in spam.
+- **Not tested on a phone:** offline use after the first open (WKAppBoundDomains = cgermzi.github.io lets the
+  service worker run), the feedback buttons, and the footer links opening in Safari.
+- **Android:** v1 is on Internal testing, but nobody has checked whether its rollout actually started. An upload is
+  only a draft until a tester list is ticked and Preview and confirm → Start rollout is done. Casper hasn't tested
+  v1 yet. It uses PWABuilder's own key, not the company "GCH upload key"; switching keys would need an upload-key
+  reset in Play.
+- **Public App Store:** waits for Apple's switch to Organization, and a real native extra first (guideline 4.2).
+  "Use my location" clashes with the rule that the patient's home address decides the route, so ask Casper first.
+- **Outside the store work:**
+  - The "New areas" sheet has "Kwalanga" (16 Nov), not decided. It's very likely KwaLanga, the isiXhosa name for
+    Langa (New Somerset). Waiting for Casper's call.
+  - The Gmail connector needs reconnecting. Nobody has checked since 10 Nov that the nightly report still arrives
+    (its trigger was recreated on 10 Nov).
+- **Shared company setup** (Codemagic `GCH`, "GCH distribution", "GCH upload key", 250 free Mac minutes a month):
+  see C:\Users\caspe\EyeLink GSH\APPSTORE.md → "What works now". Casper types every password and handles key files.
+
 ## Progress (14 Dec 2026)
 
 Done, in the repo:
@@ -25,9 +48,14 @@ Play Console (14 Dec 2026), app "CapeRefer", package io.github.cgermzi.caperefer
 - [x] CGermzi/cgermzi.github.io serves /.well-known/assetlinks.json with the Play signing key (44:34:E2...)
       and the upload key (AC:CE:26...). Google's Digital Asset Links API confirms both
 - [ ] 2sareferrals.co.za: add "Get it on Google Play" + "iPhone coming soon" (whoever edits that site)
-- [ ] iOS: later. Build route: Codemagic (already set up for another project). Its cloud Macs build and upload
-      the iOS app from Windows, so no Mac is needed. Still needs the Apple Developer account (US$99/yr), and
-      Apple may reject a website-in-a-shell (4.2); the organisation account helps
+- [x] iOS internal TestFlight set up (18 Dec 2026), on the company Apple account (Team 6MR3SLYXQ9), same route as GSH Eye Bookings:
+      shell repo `CGermzi/caperefer-shell` (private, Capacitor 8, opens the live site; local copy C:/Users/caspe/caperefer-shell),
+      App ID `za.co.goodcompanyhealth.caperefer`, App Store Connect app "CapeRefer" (Apple ID 6849127014, SKU caperefer-ios),
+      profile `caperefer_appstore` (expires 16 Dec 2027) fetched into Codemagic, internal group "CapeRefer team"
+      (automatic distribution, tester support@thusareferrals.co.za). Build: Codemagic app caperefer-shell → workflow
+      "CapeRefer iPhone app to TestFlight (internal)", started by hand. Website pushes reach the app with no rebuild;
+      rebuild only for shell changes and before the 90-day TestFlight expiry
+- [ ] iOS public App Store: waits for Apple's switch to Organization, and a real native extra first (4.2 web wrapper)
 - [ ] Android v1: Casper is testing it himself first. Send to Production only after he says so
 
 Screenshots are made by headless Chrome with the network blocked (no test hits in the sheet).
@@ -61,8 +89,9 @@ Redo after UI changes: ask Claude to "redo the store screenshots".
 
 ## Apple App Store: hold for now
 
-Three blockers, all real:
-- **Needs a Mac with Xcode** to build and upload (PWABuilder's iOS package is an Xcode project). No Windows route.
+Blockers:
+- **Needs a Mac to build and upload** (PWABuilder's iOS package is an Xcode project). Codemagic's cloud Macs
+  do this from Windows (Casper already uses it for another project), so no Mac of our own is needed.
 - **US$99 per year.**
 - **Review risk.** Apple rejects apps that are just a website in a shell (guideline 4.2). Apple also expects
   health-care apps to come from an organisation that provides the service, not an individual (5.1.1 ix).
