@@ -21,8 +21,10 @@ Where things stand:
 - **Outside the store work:**
   - The "New areas" sheet has "Kwalanga" (16 Nov), not decided. It's very likely KwaLanga, the isiXhosa name for
     Langa (New Somerset). Waiting for Casper's call.
-  - The Gmail connector needs reconnecting. Nobody has checked since 10 Nov that the nightly report still arrives
-    (its trigger was recreated on 10 Nov).
+  - Nightly report: checked 29 Dec, arrives every night.
+  - 29 Dec: the new apps-script.gs is not live in Google yet (Deploy > Manage deployments > New version).
+  - 29 Dec: run `node test/check.mjs` before every publish. Five routes were corrected in the app only: correct them on the
+    drainage map too, or the next export brings the old answers back (the check stops it).
 - **Shared company setup** (Codemagic `GCH`, "GCH distribution", "GCH upload key", 250 free Mac minutes a month):
   see C:\Users\caspe\EyeLink GSH\APPSTORE.md → "What works now". Casper types every password and handles key files.
 

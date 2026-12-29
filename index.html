@@ -76,7 +76,8 @@
 <link rel="apple-touch-startup-image" href="splash/750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&display=swap">
+<!-- media="print" until loaded: a slow or blocked font server must never hold up the page -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&display=swap" media="print" onload="this.media='all'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -283,7 +284,7 @@ footer a { color: var(--accent); font-weight: 600 }
   <div id="offline" class="offline" role="status" hidden><span class="dot"></span>No signal: lookups still work. Anything you send waits on this phone until the signal is back.</div>
   <div class="card search">
     <label for="q" class="search-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Patient's suburb or postal code</label>
-    <textarea id="q" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="words" enterkeyhint="search" placeholder="e.g. Philippi or 7785"></textarea>
+    <textarea id="q" maxlength="300" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="words" enterkeyhint="search" placeholder="e.g. Philippi or 7785"></textarea>
     <div id="sugg" class="sugg" role="listbox" aria-label="Matching areas" hidden></div>
     <div class="row between"><span class="muted">Type the suburb or postal code where the patient lives.</span><button id="clear" class="ghost" type="button">Clear</button></div>
   </div>
@@ -336,7 +337,7 @@ footer a { color: var(--accent); font-weight: 600 }
     <p class="muted">The pathways in this app were made from these references:</p>
     <a class="ref" href="reference/drainage-areas.pdf" data-view="list"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span>Drainage areas list (2024)<small>3 pages · residential area and hospital</small></span></a>
     <a class="ref" href="reference/drainage-poster.jpg" data-view="poster"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><span>Groote Schuur / Mitchells Plain poster<small>Photo of the wall list</small></span></a>
-    <p class="muted">Answers last updated 29 Oct 2026, from the drainage map (the 2024 drainage areas list, the developer's map review and staff reports).</p>
+    <p class="muted">Answers last updated 29 Dec 2026, from the drainage map (the 2024 drainage areas list, the developer's map review and staff reports).</p>
   </div>
 </dialog>
 <dialog id="viewer" class="full" aria-labelledby="viewerTitle">
@@ -834,7 +835,7 @@ Helderberg Estate|HBH|confirmed by the developer: map review, the whole Helderbe
 Helderberg Industrial Park|HBH|confirmed by the developer: map review, the whole Helderberg area||
 Helderberg Park|HBH|confirmed by the developer: map review, the whole Helderberg area||
 Helderberg Rural|HBH|confirmed by the developer: map review, the whole Helderberg area||
-Helderberg Village|KBH|estimate from the map, not confirmed: neighbouring areas (Vredenberg - Somerset West) go there|e|
+Helderberg Village|HBH|estimate, not confirmed: in Somerset West, and every neighbouring suburb goes to Helderberg|e|
 Helderrant|HBH|confirmed by the developer: map review, the whole Helderberg area||
 Heldervue|HBH|confirmed by the developer: map review, the whole Helderberg area||
 Helderzicht|HBH|inferred: surrounded by Helderberg suburbs (Silvertas, Somerset West); no touching suburb goes elsewhere||
@@ -959,7 +960,7 @@ Kwanokuthula|GEO|confirmed by the developer: everything east of and including La
 Kwaplayithi|MPH|inferred: lies within Philippi, which goes to Mitchells Plain|i|
 L Section|KDH|estimate from the map, not confirmed: neighbouring areas (Nonqubela) go there|ie|LT Section;LB Section;LR Section
 La Concorde|HBH|confirmed by the developer: map review, the whole Helderberg area||
-La Montagne|KBH|estimate from the map, not confirmed: neighbouring areas (Vredenberg - Somerset West) go there|e|
+La Montagne|HBH|estimate, not confirmed: in Somerset West, and every neighbouring suburb goes to Helderberg|e|
 La Rochelle|KBH|inferred: surrounded by Karl Bremer suburbs (Bellair, Stellenridge, Vredenberg - Bellville, Stellenberg); no touching suburb goes elsewhere||
 La Sandra|HBH|confirmed by the developer: map review, the whole Helderberg area||
 Labiance|TBH|confirmed by the developer on the map||
@@ -1361,8 +1362,8 @@ Silveroaks|KBH|2024 drainage list (PDF)||
 Silversands|ERH|2024 drainage list (PDF)||
 Silverstroom Road|NSH|estimate from the map, not confirmed: neighbouring areas (Cape Farms - District B) go there|ie|Kleinhoewe
 Silvertas|HBH|inferred: surrounded by Helderberg suburbs (Garden Village, Somerset West); no touching suburb goes elsewhere||
-Silvertown|KDH|2024 drainage list (PDF)||SST
-Silvertown - Khayelitsha|KDH|2024 drainage list (PDF)||
+Silvertown (Athlone)|GSH|estimate, not confirmed: every neighbouring suburb (Athlone, Belgravia, Bridgetown, Kewtown, Rylands) goes to Groote Schuur; the 2024 list's Silvertown is taken as the Khayelitsha one|e|
+Silvertown (Khayelitsha)|KDH|2024 drainage list (PDF)||SST
 Silwerboomkloof|HBH|confirmed by the developer: map review, the whole Helderberg area||
 Simanga Street|KBH|inferred: lies within Bloekombos, which goes to Karl Bremer|i|
 Simon's Town|VHW|2024 drainage list (PDF)||
@@ -1554,10 +1555,10 @@ Vredekloof Heights|KBH|inferred: surrounded by Karl Bremer suburbs (Vredekloof E
 Vredelust Bellville|KBH|confirmed by the developer on the map||
 Vredelust Kuils River|KBH|inferred: surrounded by Karl Bremer suburbs (Zevenwacht Mall, Kuils River Sports Grounds); no touching suburb goes elsewhere||
 Vredenberg - Bellville|KBH|2024 drainage list (PDF)||
-Vredenberg - Somerset West|KBH|2024 drainage list (PDF)||
+Vredenberg - Somerset West|HBH|estimate, not confirmed: in Somerset West, and every neighbouring suburb goes to Helderberg|e|
 Vredenburg|NSH|confirmed by the developer on the map||
 Vredendal|PAA|district referral pathways||
-Vredenzicht|KBH|estimate from the map, not confirmed: neighbouring areas (Vredenberg - Somerset West) go there|e|
+Vredenzicht|HBH|estimate, not confirmed: in Somerset West, and every neighbouring suburb goes to Helderberg|e|
 Vrygrond|VHW|inferred: surrounded by Victoria (Wynberg) suburbs (False Bay Coastal Park, Muizenberg); no touching suburb goes elsewhere||
 VT Section|KDH|estimate from the map, not confirmed: neighbouring areas (Victoria Mxenge) go there|ie|
 Vuyisile Mini Street|MPH|inferred: lies within Philippi, which goes to Mitchells Plain|i|
@@ -2011,11 +2012,12 @@ const DRAIN_ALIAS = { "Lentegeur": ["lenteguer", "lentegeuer"], "The Leagues": [
   "Mitchells Plain": ["mitchell s plain", "m plain"], "New Rest Squatter Camp": ["new rest"], "Heinz Park (Philippi)": ["heinz park"], "Khayelitsha": ["khayalitsha", "khayelitsa"],
   "Never Neva": ["never never"], "Sea Point": ["seapoint"], "Primrose Park": ["primose park"], "Saalberau": ["salberau"], "Bonteheuwel": ["bonteheuvel"],
   "Manenberg": ["manenburg"], "Hanover Park": ["hannover park"], "Velddrif": ["veldrif"], "Samora Machel": ["samora"], "Bettys Bay": ["betty s bay"], "Plettenberg Bay": ["plett"],
-  "Blouberg": ["bloubergstrand"], "Gugulethu": ["gugs"], "Morgenster Hoogte": ["morgenster heights"], "Parowvallei": ["parow valley", "parowvalley"], "UWC Res": ["uwc residence", "uwc"] };
+  "Blouberg": ["bloubergstrand"], "Gugulethu": ["gugs"], "Morgenster Hoogte": ["morgenster heights"], "Parowvallei": ["parow valley", "parowvalley"], "UWC Res": ["uwc residence", "uwc"],
+  "Khayelitsha Site B": ["site b"], "Khayelitsha Site C": ["site c"], "Sonstraal": ["sonnestraal"] };
 const DRAIN_STREET = new Set("street st str road rd avenue ave av crescent cres cr close cl drive dr way lane ln circle cir court ct walk place pl boulevard blvd highway hwy terrace tce grove mews link".split(" "));
 // address words that are never a place name (kept out of the spelling-mistake match)
 const DRAIN_STOP = new Set("cape town western south africa rsa wc unit flat house no number block section ext extension phase erf the and of in at near behind next to".split(" "));
-const drainNorm = t => String(t || "").toLowerCase().replace(/[’'`]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+const drainNorm = t => String(t || "").toLowerCase().replace(/[’'`]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").replace(/\best\b/g, "estate").trim();
 const drainBase = a => a.replace(/\s*\(.*\)\s*/g, " ").trim();
 let DRAIN_IDX = null, DRAIN_EXTRA = [];   // DRAIN_EXTRA: [{ name, path }] Casper found out and saved in the app
 function drainSetExtra(list) { DRAIN_EXTRA = list; DRAIN_IDX = null; }
@@ -2044,11 +2046,16 @@ function lev(a, b) {
   for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } }
   return d[b.length];
 }
+// a spelling fix never crosses a number or a single letter: in "Site B" / "Site 5" / "T Section" that is the whole name
+const drainExactOnly = t => /\d|\b[a-z]\b/.test(t);
+const drainKey = n => drainNorm(n).replace(/ /g, "");
+let DRAIN_REAL = null;   // real places on the postal-code list ("Duynefontein"): never "corrected" into a look-alike
+const drainReal = k => (DRAIN_REAL || (DRAIN_REAL = new Set([...drainPost().values()].flat().map(drainKey)))).has(k);
 // the nearest names to a word (same first letter); `slack` widens the allowed spelling distance
 function drainNear(w, slack) {
   const X = drainIndex(), out = [];
   for (const k of X.keys) {
-    if (k[0] !== w[0] || k.length < 5 || Math.abs(k.length - w.length) > 2 + slack) continue;
+    if (/\d/.test(k) || k[0] !== w[0] || k.length < 5 || Math.abs(k.length - w.length) > 2 + slack) continue;
     const d = lev(w, k); if (d && d <= (k.length >= 8 ? 2 : 1) + slack) out.push({ k, d });
   }
   return out.sort((a, b) => a.d - b.d);
@@ -2057,11 +2064,11 @@ function drainNear(w, slack) {
 function drainLookup(address) {
   const X = drainIndex(), toks = drainNorm(address).split(" ").filter(Boolean), hits = [];
   const word = (i, n) => toks.slice(i, i + n), plain = ws => !DRAIN_STOP.has(ws[0]) && ws.every(t => !/\d/.test(t) && !DRAIN_STREET.has(t));
-  for (let i = 0; i < toks.length; i++) for (let n = 1; n <= 4 && i + n <= toks.length; n++) {
+  for (let i = 0; i < toks.length; i++) for (let n = 1; n <= 6 && i + n <= toks.length; n++) {
     const said = word(i, n).join(" "), key = word(i, n).join(""), list = X.byKey.get(key);
     const street = DRAIN_STREET.has(toks[i + n] || "");
     if (list) { hits.push({ i, j: i + n, list, street, said, d: 0 }); continue; }
-    if (n <= 3 && key.length >= 5 && plain(word(i, n))) {   // a spelling mistake ("Hanovr Park", "Mitchells plane")
+    if (n <= 3 && key.length >= 5 && plain(word(i, n)) && !drainExactOnly(said) && !drainReal(key)) {   // a spelling mistake ("Hanovr Park", "Mitchells plane")
       const near = drainNear(key, 0);
       if (near.length && (near.length === 1 || near[1].d > near[0].d)) hits.push({ i, j: i + n, list: X.byKey.get(near[0].k), street, said, d: near[0].d });
     }
@@ -2075,14 +2082,19 @@ function drainLookup(address) {
     for (let k = h.i; k < h.j; k++) used.add(k); keep.push(h);
   });
   const firm = keep.filter(h => !h.street), streetHits = keep.filter(h => h.street), streetOnly = !firm.length && streetHits.length > 0;
-  const use = firm.length ? firm : streetHits, asks = [], notes = [], areas = [];
+  const use = firm.length ? firm : streetHits, asks = [], notes = [], areas = [], spelling = [];
   // a name used in two places ("Morgenster") next to another place in the address that settles it ("Mitchells Plain"):
   // keep the option on the same route as the rest of the address
   const settled = new Set(use.filter(h => new Set(h.list.map(a => a.path)).size === 1).map(h => h.list[0].path));
   use.forEach(h => { if (new Set(h.list.map(a => a.path)).size > 1) { const k = h.list.filter(a => settled.has(a.path)); if (k.length) h.list = k; } });
   use.forEach(h => {
     h.list.forEach(a => { if (!areas.some(x => x.area === a.area && x.path === a.path && x.code === a.code)) areas.push({ ...a, said: h.said }); });
-    if (h.d) notes.push(`Read "${h.said}" as ${h.list.map(a => a.area).join(" / ")}.`);
+    if (h.d) spelling.push(`Read "${h.said}" as ${h.list.map(a => a.area).join(" / ")}. Check that this is the right place.`);
+    else if (!drainExactOnly(h.said)) {   // one letter apart, another hospital: "Vredenberg" (Bellville) and "Vredenburg" (West Coast)
+      const k0 = drainKey(h.said), codes = new Set(h.list.map(a => a.code));
+      drainNear(k0, 0).filter(x => x.d === 1).forEach(x => { const o = X.byKey.get(x.k)[0];
+        if (!drainExactOnly(o.base) && !X.byKey.get(x.k).some(a => codes.has(a.code))) spelling.push(`Similar name: ${o.area} goes to ${drainRoute(o)}. Check the spelling.`); });
+    }
     const ps = [...new Set(h.list.map(a => a.path))];
     if (h.list.length > 1 && h.list.every(a => a.border)) asks.push(BORDER_ASK);
     else if (ps.length > 1 || new Set(h.list.map(drainRoute)).size > 1) asks.push(`"${h.said}" can be ${h.list.map(a => `${a.area} (${drainRoute(a)})`).join(" or ")}. Ask which part they live in.`);
@@ -2116,11 +2128,12 @@ function drainLookup(address) {
   }));
   longer.forEach((ns, r) => { ns = [...ns];
     asks.push(`If they live in ${ns.length > 4 ? ns.slice(0, 4).join(", ") + ` or ${ns.length - 4} more` : ns.join(" or ")}, the pathway is ${r} instead. Check.`); });
+  asks.push(...spelling);
   let guesses = [];
   if (!areas.length) {   // nothing recognised: wider spelling search, offered as "did you mean"
     const seen = new Map();
     for (let i = 0; i < toks.length; i++) for (let n = 1; n <= 3 && i + n <= toks.length; n++) {
-      const w = word(i, n).join(""); if (w.length < 5 || !plain(word(i, n))) continue;
+      const w = word(i, n).join(""); if (w.length < 5 || !plain(word(i, n)) || drainExactOnly(word(i, n).join(" "))) continue;
       drainNear(w, 1).forEach(({ k, d }) => X.byKey.get(k).forEach(a => { if (!seen.has(a.area) || seen.get(a.area) > d) seen.set(a.area, d); }));
     }
     guesses = [...seen].sort((a, b) => a[1] - b[1]).slice(0, 4).map(([n]) => X.areas.find(a => a.area === n));
@@ -2252,25 +2265,33 @@ const store = (k, v) => { try { if (v === undefined) return localStorage.getItem
 // Google saves the message on arrival, but its reply sometimes fails (a 404 right after a redeploy), so the reply
 // isn't read: reaching Google counts as sent, and only no signal at all keeps the message for later.
 // A plain-text body needs no CORS preflight.
-const post = (d, keepalive = false) => fetch(FEEDBACK_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(d), keepalive });
+const post = (d, keepalive = false) => fetch(FEEDBACK_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(d), keepalive, signal: AbortSignal.timeout?.(20000) });   // a hanging connection counts as no signal
 async function send(data) {
   if (!FEEDBACK_URL) throw new Error("Feedback isn't switched on yet.");
-  try { await post(data); } catch { queue(data); return false; }   // no signal: kept on this phone, sent when the signal is back
+  try { await post(data); } catch {   // no signal: kept on this phone, sent when the signal is back
+    if (!queue(data)) throw new Error("No signal, and this browser can't save it for later. Please try again when you have signal."); return false; }
   return true;
 }
 const QUEUED = "No signal right now: it's saved on this phone and will be sent by itself when the signal is back.";
 // the outbox: what could not be sent yet, on this phone only, sent again when the signal returns
 // ponytail: a search counted offline lands on the day it is sent, not the day it was made
 const outbox = () => { try { return JSON.parse(localStorage.getItem("outbox") || "[]"); } catch { return []; } };
-const setOutbox = l => { try { localStorage.setItem("outbox", JSON.stringify(l.slice(-200))); } catch { } };
+const isCount = d => d.type === "search" || d.type === "visit";
+const setOutbox = l => {
+  while (l.length > 200) l.splice(Math.max(0, l.findIndex(isCount)), 1);   // full: counts go before anything a person wrote
+  try { localStorage.setItem("outbox", JSON.stringify(l)); return true; } catch { return false; } };
 const queue = d => setOutbox([...outbox(), d]);
 let flushing = false;
+// one at a time, taken off the list only once sent: closing the app halfway loses nothing (at worst one is sent twice)
 async function flush() {
-  const list = outbox(); if (flushing || !FEEDBACK_URL || !list.length) return;
-  flushing = true; setOutbox([]);
-  const left = [];
-  for (const d of list) { try { await post(d); } catch { left.push(d); } }
-  setOutbox([...left, ...outbox()]); flushing = false;
+  if (flushing || !FEEDBACK_URL) return;
+  flushing = true;
+  for (let n = outbox().length; n > 0; n--) {
+    const d = outbox()[0]; if (!d) break;
+    try { await post(d); } catch { break; }
+    if (!setOutbox(outbox().slice(1))) break;
+  }
+  flushing = false;
 }
 // every route by its first stop: "Karl Bremer Hospital › Tygerberg Hospital", "Caledon Hospital › Worcester Hospital (then Tygerberg)"
 const PATH_OPTS = Object.keys(DRAIN_HOSP).filter(c => pathSet(DRAIN_PATH[c])).map(c => [c, drainRoute({ code: c, path: DRAIN_PATH[c] })])
@@ -2298,7 +2319,8 @@ document.querySelector("[data-open]").addEventListener("click", ev => {
 // "Was this right?" under each answer; redrawn only when the answer changes, so a half-written flag survives typing
 let fbKey = "", FB = {};
 function renderFb(R) {
-  const key = !R || R.partial ? "" : R.paths.length ? R.paths.map(P => P.path + ":" + P.areas.map(a => a.area).join("|")).join() : "?";
+  const place = R && !R.paths.length ? drainPlaceWords($("q").value) : "";
+  const key = !R || R.partial ? "" : R.paths.length ? R.paths.map(P => P.path + ":" + P.areas.map(a => a.area).join("|")).join() : "?" + place;
   if (key === fbKey) return;
   fbKey = key;
   FB = R && R.paths.length ? { areas: R.paths.flatMap(P => P.areas.map(a => a.area)).join(", "), pathway: R.paths.map(P => PATH_NAME[P.path]).join(" or ") } : {};
@@ -2308,8 +2330,8 @@ function renderFb(R) {
     $("fb").innerHTML = `<div class="card"><div class="row"><span>Do you know where ${esc(all[0].area)} drains?</span><button type="button" class="primary" data-fb="border">Tell us the correct route</button></div></div>`;
     return;
   }
-  $("fb").innerHTML = !key ? "" : key === "?"
-    ? `<div class="card"><div class="row"><span>Not on our list yet. Send this area to the developer so it can be added?</span><button type="button" class="primary" data-fb="unfound">Send to developer</button><button type="button" data-fb="add">I know the hospital</button></div></div>`
+  $("fb").innerHTML = !key ? "" : key[0] === "?"
+    ? `<div class="card"><div class="row"><span>Not on our list yet. Send ${place ? `“<b>${esc(place)}</b>”` : "this area"} to the developer so it can be added? <span class="muted">No patient names, please.</span></span><button type="button" class="primary" data-fb="unfound">Send to developer</button><button type="button" data-fb="add">I know the hospital</button></div></div>`
     : `<div class="card"><div class="row"><span>${R.paths.some(P => P.areas.some(a => a.est)) ? "Not confirmed yet. Do you know this route for sure?" : "Was this right?"}</span><button type="button" data-fb="correct">${ICON_OK}Yes, correct</button><button type="button" data-fb="wrong">${ICON_FLAG}No, flag it</button></div></div>`;
 }
 const ICON_OK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
@@ -2386,6 +2408,9 @@ $("q").focus();
 let hiddenAt = 0;
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
+  // back after 6+ hours: load the newest list (a home-screen app can stay open for weeks), unless something is half-written
+  if (hiddenAt && Date.now() - hiddenAt > 6 * 36e5 && navigator.serviceWorker?.controller && !document.querySelector("dialog[open]")
+    && ![...document.querySelectorAll("form.form textarea, form.form input:not(.me):not([type=hidden])")].some(i => i.value)) { location.reload(); return; }
   // back after 5+ minutes: probably a new patient, so typing replaces the old address
   if (Date.now() - hiddenAt > 300000 && !document.querySelector("dialog[open]")) { $("q").focus(); $("q").select(); }
 });

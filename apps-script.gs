@@ -42,7 +42,7 @@ function tab_(type) {
 // text from a public page: kept short, and never run as a spreadsheet formula
 function clean_(v) {
   const s = String(v == null ? "" : v).slice(0, 1000).trim();
-  return /^[=+\-@]/.test(s) ? "'" + s : s;
+  return /^[=+\-@\d]/.test(s) ? "'" + s : s;   // digits too: a phone number keeps its leading 0
 }
 
 // one row per day: the last row is today, or a new row of zeros is started; adds `add` to its counts
@@ -73,6 +73,13 @@ function doPost(e) {
   if (d.type === "note" && !String(d.note || "").trim()) return reply_(false);
   if (d.type === "feedback" && !/^(correct|wrong)$/.test(d.verdict)) return reply_(false);
 
+  // a flood of junk stops at 300 written messages in 6 hours; counts are not limited
+  if (d.type !== "search" && d.type !== "visit") {
+    const cache = CacheService.getScriptCache(), n = Number(cache.get("written")) || 0;
+    if (n >= 300) return reply_(false);
+    cache.put("written", String(n + 1), 21600);
+  }
+
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -97,10 +104,9 @@ function doPost(e) {
   return reply_(true);
 }
 
-/* DAILY REPORT EMAIL: the day's numbers to the developer every evening at about 8 pm (Cape Town).
+/* DAILY REPORT EMAIL: the day's numbers to the sheet's owner every evening at about 8 pm (Cape Town).
    Set up once: in the Apps Script editor choose setupDailyReport in the function list, click Run, and allow it to
    send email and run on a schedule. It sends one report straight away to show it works. */
-const REPORT_TO = "caspergermishuys2@gmail.com";
 
 function dailyReport() {
   const ss = SpreadsheetApp.getActiveSpreadsheet(), now = new Date();
@@ -112,7 +118,8 @@ function dailyReport() {
   const sum = (rs, col, keep) => rs.filter(keep || (() => true)).reduce((s, r) => s + (Number(r[col]) || 0), 0);
   const isToday = r => day(r[0]) === today;
   const S = rows("Daily searches"), V = rows("Daily visits"), v = V.find(isToday) || [];
-  const fb = rows("Feedback").filter(isToday), areas = rows("New areas").filter(isToday), notes = rows("Notes").filter(isToday);
+  const isNew = r => r[0] instanceof Date && now - r[0] < 864e5;   // the last 24 hours: what comes in after 8 pm is in the next report
+  const fb = rows("Feedback").filter(isNew), areas = rows("New areas").filter(isNew), notes = rows("Notes").filter(isNew);
   const waiting = rows("New areas").filter(r => r[1] && !r[6]).length;
   const n = (r, i) => Number(r[i]) || 0, all = sum(S, 1), missed = sum(S, 2);
   const flagged = fb.filter(r => r[1] === "wrong");
@@ -121,7 +128,7 @@ function dailyReport() {
     `Today: ${sum(S, 1, isToday)} searches${sum(S, 2, isToday) ? ` (${sum(S, 2, isToday)} not found)` : ""}, ${n(v, 1)} users (${n(v, 2)} new)`,
     `Last 7 days: ${sum(S, 1, r => day(r[0]) >= weekAgo)} searches · this week ${sum(V, 3, r => day(r[0]) >= monday)} users`,
     `All time: ${all} searches (${all ? Math.round(100 * (all - missed) / all) : 0}% found), ${sum(V, 2)} users`,
-    `Staff today: ${ok} correct, ${flagged.length} flagged, ${areas.length} areas, ${notes.length} notes`,
+    `Staff, last 24 hours: ${ok} correct, ${flagged.length} flagged, ${areas.length} areas, ${notes.length} notes`,
     ...flagged.map(r => `• Flagged ${r[2]}: shown ${r[3]}, should be ${r[4] || "not sure"}${r[5] ? " (" + r[5] + ")" : ""}`),
     ...(areas.length ? ["• Areas: " + list(areas, r => r[1] + (r[2] && r[2] !== "Not known" ? " → " + r[2] : ""))] : []),
     ...notes.map(r => `• Note: ${r[1]}${r[3] ? " (" + r[3] + ")" : ""}`),
@@ -129,7 +136,7 @@ function dailyReport() {
     "",
     ss.getUrl(),
   ];
-  MailApp.sendEmail(REPORT_TO, `CapeRefer ${Utilities.formatDate(now, TZ, "d MMM")}: ${sum(S, 1, isToday)} searches · ${n(v, 1)} users`, lines.join("\n"));
+  MailApp.sendEmail(ss.getOwner().getEmail(), `CapeRefer ${Utilities.formatDate(now, TZ, "d MMM")}: ${sum(S, 1, isToday)} searches · ${n(v, 1)} users`, lines.join("\n"));
 }
 
 // run once from the editor: one report every evening between 8 and 9 pm, Cape Town time (and one now, to check)
