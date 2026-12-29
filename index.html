@@ -109,7 +109,7 @@ svg { flex: none }
 .top p { margin: 5px 0 0; color: color-mix(in srgb, var(--accent) 70%, var(--ink)); font-size: .95rem; letter-spacing: .01em }
 button.pill { margin-top: 8px; gap: 6px; padding: 3px 11px 3px 9px; font: 500 .78rem var(--font); color: var(--muted);
   background: color-mix(in srgb, var(--surface) 70%, transparent); text-align: left }
-button.pill:hover { color: var(--accent) }
+@media (hover: hover) { button.pill:hover { color: var(--accent) } }
 button.pill svg { width: 14px; height: 14px; color: var(--accent) }
 .offline { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; font-size: .88rem; line-height: 1.35; background: var(--warn-soft); color: var(--ink) }
 .offline .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex: none }
@@ -136,24 +136,31 @@ textarea:focus, input:focus, select:focus { outline: none; border-color: var(--a
 .sugg { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow) }
 .sugg button { justify-content: space-between; align-items: baseline; gap: 10px; text-align: left; padding: 11px 14px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-weight: 500; font-size: 1rem; background: transparent }
 .sugg button:last-child { border-bottom: 0 }
-.sugg button:hover, .sugg button:focus-visible { background: var(--accent-soft); outline-offset: -2px }
+.sugg button:active, .sugg button:focus-visible { background: var(--accent-soft); outline-offset: -2px }
 .sugg button:active { transform: none }
+@media (hover: hover) { .sugg button:hover { background: var(--accent-soft) } }
 .sugg button span { color: var(--muted); font-size: .8rem; font-weight: 400; text-align: right }
 
 /* buttons */
 button { font: 600 .93rem var(--font); border-radius: 999px; padding: 9px 16px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: background .15s, border-color .15s, color .15s, transform .1s }
-button:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)) }
-button:active { transform: scale(.98) }
+@media (hover: hover) { button:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)) } }
+button:active { transform: scale(.97) }
+summary:active, .ref:active { opacity: .7 }
+/* small buttons keep their look but take a thumb: the tap area reaches past the edge (about 44px) */
+button { position: relative }
+button::after { content: ""; position: absolute; inset: -5px }
+button.pill::after, .linkish::after { inset: -10px }
+.sugg button::after { display: none }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 button:disabled { opacity: .6; cursor: default }
 button svg { width: 16px; height: 16px }
 .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
-.primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); border-color: transparent }
+@media (hover: hover) { .primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); border-color: transparent } }
 .ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 6px 12px }
-.ghost:hover { color: var(--ink); background: var(--raised); border-color: transparent }
+@media (hover: hover) { .ghost:hover { color: var(--ink); background: var(--raised); border-color: transparent } }
 .linkish { border: 0; background: none; color: var(--accent); padding: 4px 6px; font-weight: 600 }
-.linkish:hover { text-decoration: underline }
+@media (hover: hover) { .linkish:hover { text-decoration: underline } }
 
 /* the answer */
 .answer { position: relative; overflow: hidden; gap: 6px; border-color: color-mix(in srgb, var(--accent) 28%, var(--line)); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 80%) }
@@ -198,28 +205,40 @@ details[open] summary::after { transform: rotate(45deg) }
 .promo .txt { flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px }
 .promo > .row { flex: 1 1 100% }
 .bar { position: fixed; z-index: 5; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); max-width: 600px; margin: 0 auto;
-  display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 40px -14px rgb(0 0 0 / .35) }
+  display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 40px -14px rgb(0 0 0 / .35) }
 .bar span { flex: 1; font-size: .9rem; line-height: 1.3 }
 body:has(.bar:not([hidden])) { padding-bottom: 110px }
 
 /* dialogs: the home-screen guide and the reference data */
 dialog { border: 0; border-radius: 22px; background: var(--surface); color: var(--ink); width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; overflow: auto; box-shadow: 0 30px 70px -20px rgb(0 0 0 / .5) }
-dialog[open] { animation: rise .22s ease-out }
-dialog::backdrop { background: rgb(10 14 12 / .5); backdrop-filter: blur(2px) }
-@keyframes rise { from { transform: translateY(16px); opacity: 0 } }
+/* they leave the way they came, and can turn around halfway: --off is where they wait, --fade how visible they are there */
+dialog, dialog::backdrop { --off: 0 16px; --fade: 0; transition: translate .38s cubic-bezier(.32, .72, 0, 1), opacity .25s, overlay .38s allow-discrete, display .38s allow-discrete }
+dialog { translate: var(--off); opacity: var(--fade) }
+dialog[open] { translate: 0 0; opacity: 1 }
+dialog:not([open]) { pointer-events: none }
+dialog::backdrop { background: rgb(10 14 12 / .5); backdrop-filter: blur(2px); opacity: 0 }
+dialog[open]::backdrop { opacity: 1 }
+@starting-style { dialog[open] { translate: var(--off); opacity: var(--fade) } dialog[open]::backdrop { opacity: 0 } }
 @media (max-width: 560px) { dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: 92dvh } }
-.dlg-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 18px 10px; background: var(--surface) }
-.dlg-head h2 { margin: 0; font: 600 1.25rem var(--display) }
+.dlg-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 18px 10px }
+.dlg-head h2 { margin: 0; font: 600 1.25rem var(--display); letter-spacing: -.01em }
 .icon-btn { width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 1rem }
 .dlg-body { padding: 2px 18px 18px; display: flex; flex-direction: column; gap: 14px }
 .dlg-body p { margin: 0 }
-.dlg-foot { position: sticky; bottom: 0; justify-content: flex-end; padding: 12px 18px calc(env(safe-area-inset-bottom, 0px) + 14px); background: var(--surface); border-top: 1px solid var(--line) }
+.dlg-foot { position: sticky; bottom: 0; justify-content: flex-end; padding: 12px 18px calc(env(safe-area-inset-bottom, 0px) + 14px); border-top: 1px solid var(--line) }
+.dlg-head, .dlg-foot, .bar { background: color-mix(in srgb, var(--surface) 78%, transparent); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%) }
 #howToBody { padding-bottom: 12px }
 .lead { font-weight: 600 }
 .quick { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft) }
 .ref { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); color: var(--ink); text-decoration: none; font-weight: 600 }
-.ref:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)) }
+@media (hover: hover) { .ref:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)) } }
 .ref::after { content: ""; margin-left: auto; margin-right: 4px; width: 8px; height: 8px; flex: none; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg) }
+@media (max-width: 560px) {
+  dialog { --off: 0 100%; --fade: 1 }
+  dialog.full { --off: 100% 0 }   /* "Back" goes back to the right, where it came from */
+  dialog:not(.full) .dlg-head { touch-action: none; padding-top: 24px }
+  dialog:not(.full) .dlg-head::before { content: ""; position: absolute; top: 8px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 50%, transparent) }
+}
 dialog.full { width: min(900px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0 auto; border-radius: 0 }
 #viewerBody img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); background: #fff }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
@@ -248,11 +267,14 @@ dialog.full { width: min(900px, 100vw); max-width: 100vw; height: 100dvh; max-he
 .mock .ring { fill: none; stroke: var(--accent); stroke-width: 2.5 }
 .mock .pulse { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite }
 @keyframes pulse { from { transform: scale(.6); opacity: .35 } to { transform: scale(1.6); opacity: 0 } }
-@media (prefers-reduced-motion: reduce) { .mock .pulse, dialog[open] { animation: none } .mock .pulse { opacity: .15 } }
+/* the phone's own accessibility settings: less motion = a plain fade, less transparency = solid, more contrast = brighter lines */
+@media (prefers-reduced-motion: reduce) { .mock .pulse { animation: none; opacity: .15 } dialog, dialog.full { --off: 0 0; --fade: 0 } button:active { transform: none; opacity: .7 } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .dlg-head, .dlg-foot, .bar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none } }
+@media (prefers-contrast: more) { :root { --muted: #c9d2cd; --line: #66736d } }
 
 footer { color: var(--muted); font-size: .8rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 6px 8px 0; max-width: 520px; margin: 0 auto }
 footer p { margin: 0 }
-footer a { color: var(--accent); font-weight: 600 }
+footer a { color: var(--accent); font-weight: 600; padding-block: 12px }
 [hidden] { display: none !important }
 </style>
 </head>
@@ -2176,6 +2198,8 @@ function drainSuggest(text) {
 drainSetExtra([{"name": "Allenby Estate", "path": "VHW"}]);
 
 const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+document.addEventListener("touchstart", () => {}, { passive: true });   // iPhone shows the pressed look only with this
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // a border area (not on the confirmed list, between two drainage areas): we say we're not sure and ask staff to tell us
@@ -2313,7 +2337,7 @@ document.addEventListener("submit", async ev => {
 // footer link: open the note form, not just jump to it
 document.querySelector("[data-open]").addEventListener("click", ev => {
   ev.preventDefault(); const d = $(ev.target.dataset.open); d.open = true;
-  d.scrollIntoView({ behavior: "smooth", block: "start" }); d.querySelector("textarea").focus({ preventScroll: true });
+  d.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); d.querySelector("textarea").focus({ preventScroll: true });
 });
 
 // "Was this right?" under each answer; redrawn only when the answer changes, so a half-written flag survives typing
@@ -2349,7 +2373,7 @@ $("fb").addEventListener("click", ev => {
   }
   if (b.dataset.fb === "add" || b.dataset.fb === "unfound") {
     const d = $("addArea"); d.open = true; d.querySelector("[name=area]").value = place;
-    d.scrollIntoView({ behavior: "smooth", block: "start" }); d.querySelector("[name=path]").focus({ preventScroll: true }); return;
+    d.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); d.querySelector("[name=path]").focus({ preventScroll: true }); return;
   }
   if (b.dataset.fb === "border") {
     box.innerHTML = `<form class="form" data-type="feedback" data-thanks="Thank you. We'll check it and update the map."><b>Where does ${esc(FB.areas)} drain?</b>
@@ -2522,8 +2546,29 @@ $("install").addEventListener("click", () => howTo());
 $("barAdd").addEventListener("click", () => howTo());
 $("barX").addEventListener("click", () => { $("installBar").hidden = true; store("barNotBefore", String(Date.now() + 14 * 864e5)); });
 // dialogs close with ✕, "Done", or a tap on the dimmed background
-document.addEventListener("click", ev => { const c = ev.target.closest("[data-close]"); if (c) c.closest("dialog").close(); });
+document.addEventListener("click", ev => { const c = ev.target.closest("[data-close]"); if (!c) return; c.closest("dialog").close(); if (c.closest("#viewer")) $("refs").close(); });
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", ev => { if (ev.target === d) d.close(); }));
+// phones: pull a sheet down by its top to close it. A flick counts by where it was heading; a small pull springs back
+document.querySelectorAll("dialog:not(.full) .dlg-head").forEach(h => {
+  const d = h.parentElement; let from = null, y = 0, v = 0, t = 0;
+  h.addEventListener("pointerdown", ev => {
+    if (innerWidth > 560 || !d.open || ev.target.closest("button")) return;
+    y = Math.max(0, d.getBoundingClientRect().bottom - innerHeight); from = ev.clientY - y; v = 0; t = ev.timeStamp;   // picks it up where it is, also halfway through opening
+    h.setPointerCapture(ev.pointerId); d.style.transition = "none"; d.style.translate = `0 ${y}px`;
+  });
+  h.addEventListener("pointermove", ev => {
+    if (from === null) return;
+    const to = Math.max(0, ev.clientY - from), dt = ev.timeStamp - t;
+    if (dt > 0) { v = .6 * (to - y) / dt + .4 * v; t = ev.timeStamp; }
+    y = to; d.style.translate = `0 ${y}px`;
+  });
+  const drop = ev => {
+    if (from === null) return; from = null; d.style.transition = d.style.translate = "";
+    if (ev.timeStamp - t > 100) v = 0;   // held still before letting go: no flick
+    if (ev.type === "pointerup" && y + v * 499 > d.offsetHeight / 2) d.close();
+  };
+  h.addEventListener("pointerup", drop); h.addEventListener("pointercancel", drop);
+});
 
 /* ---------- reference data: what the list was made from, and a request for newer maps ---------- */
 $("refBtn").addEventListener("click", () => $("refs").showModal());
@@ -2536,14 +2581,15 @@ document.querySelectorAll("[data-view]").forEach(a => a.addEventListener("click"
   ev.preventDefault(); const r = REFS[a.dataset.view];
   $("viewerTitle").textContent = r.title;
   $("viewerBody").innerHTML = `<p class="muted">Pinch or zoom in to read.</p>` + r.pages.map(([src, alt]) => `<img src="${src}" alt="${alt}" loading="lazy">`).join("") + (r.extra ? `<p class="muted">${r.extra}</p>` : "");
-  $("refs").close(); $("viewer").showModal(); $("viewer").scrollTop = 0;
+  $("viewer").showModal();   // the list stays underneath, so Back (also the phone's own) returns to it
+  $("viewer").scrollTop = 0;
 }));
-$("viewerBack").addEventListener("click", () => { $("viewer").close(); $("refs").showModal(); });
+$("viewerBack").addEventListener("click", () => { $("viewer").close(); });
 $("refSend").addEventListener("click", () => {
   $("refs").close();
   const d = $("devNote"), t = d.querySelector("textarea"); d.open = true;
   if (!t.value) t.value = "I have more detailed or newer drainage data: ";
-  d.scrollIntoView({ behavior: "smooth", block: "start" }); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length);
+  d.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length);
 });
 const link = () => location.href.split(/[?#]/)[0];
 async function copyLink(btn) { try { await navigator.clipboard.writeText(link()); btn.textContent = "Link copied"; } catch { prompt("Copy this link:", link()); } }
